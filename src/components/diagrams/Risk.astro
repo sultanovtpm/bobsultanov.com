@@ -1,0 +1,18 @@
+---
+const { label = 'Diagram: ten systems plotted by rollout order against business risk; low-risk systems go first and the revenue-critical system goes last' } = Astro.props;
+const dots = [[45,158],[72,156],[99,153],[126,149],[153,143],[180,134],[207,121],[234,103],[260,78]];
+---
+<svg class="diagram" role="img" aria-label={label} viewBox="0 0 320 200" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="30" y1="170" x2="300" y2="170"></line>
+  <line x1="30" y1="170" x2="30" y2="20"></line>
+  <polyline points="292,164 300,170 292,176"></polyline>
+  <polyline points="24,28 30,20 36,28"></polyline>
+  <path class="diagram-faint" d="M40 160 C 120 158, 200 130, 286 40" stroke-dasharray="4 6"></path>
+  {dots.map(([cx, cy]) => <circle cx={cx} cy={cy} r="5" fill="currentColor"></circle>)}
+  <circle cx="286" cy="44" r="9"></circle>
+  <g class="diagram-text" stroke="none">
+    <text x="165" y="194" text-anchor="middle">rollout order</text>
+    <text x="40" y="16">risk if it fails</text>
+    <text x="272" y="22" text-anchor="end">revenue-critical, last</text>
+  </g>
+</svg>

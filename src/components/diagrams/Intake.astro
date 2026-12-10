@@ -1,0 +1,19 @@
+---
+const { label = 'Diagram: requests from eight business units converge through a single intake, then pass in order through a six-stage lifecycle to release' } = Astro.props;
+const ys = [30, 54, 78, 102, 126, 150, 174, 198];
+const stages = [150, 174, 198, 222, 246, 270];
+---
+<svg class="diagram" role="img" aria-label={label} viewBox="0 0 320 210" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  {ys.map((y, i) => <line x1="20" y1={y} x2="118" y2={96 + i * 1.4}></line>)}
+  <rect x="118" y="80" width="14" height="40" rx="3" fill="currentColor"></rect>
+  <line x1="132" y1="100" x2="148" y2="100"></line>
+  {stages.map((x) => <rect x={x} y="92" width="16" height="16" rx="3"></rect>)}
+  <line x1="286" y1="100" x2="306" y2="100"></line>
+  <polyline points="298,93 306,100 298,107"></polyline>
+  <g class="diagram-text" stroke="none">
+    <text x="20" y="20">requests</text>
+    <text x="125" y="140" text-anchor="middle">one intake</text>
+    <text x="218" y="140" text-anchor="middle">six stages</text>
+    <text x="306" y="84" text-anchor="end">release</text>
+  </g>
+</svg>
