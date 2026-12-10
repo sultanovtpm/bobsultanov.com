@@ -182,3 +182,15 @@ input, textarea, select, button { font: inherit; }
 .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s ease; }
 .js .reveal.is-visible { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } }
+
+/* Certifications & education */
+.creds { margin: 56px auto 0; max-width: 980px; text-align: center; }
+.creds-title { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 24px; }
+.creds ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+.creds li { flex: 0 1 calc((100% - 32px) / 3); }
+.creds li { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 24px 20px; border: 1px solid rgba(0,0,0,0.08); border-radius: 18px; background: #fff; }
+.creds svg { flex-shrink: 0; width: 40px; height: 40px; color: var(--ink); }
+.creds li > span { display: flex; flex-direction: column; gap: 4px; font-size: 15px; line-height: 1.4; }
+.creds strong { font-weight: 600; }
+.creds .muted { font-size: 14px; }
+@media (max-width: 860px) { .creds li { flex: 1 1 100%; flex-direction: row; text-align: left; } }
