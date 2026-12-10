@@ -1,7 +1,7 @@
 export const SITE = {
   name: 'Bob Sultanov',
   role: 'Principal Technical Program Manager',
-  location: 'Greater Philadelphia and New York',
+  location: 'Greater Philadelphia, Central New Jersey and New York',
   email: 'hello@bobsultanov.com',
   linkedin: 'https://www.linkedin.com/in/sultanov-tpm/',
   resume: '/resume',
