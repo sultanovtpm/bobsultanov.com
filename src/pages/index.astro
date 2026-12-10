@@ -1,0 +1,200 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Diagram from '../components/diagrams/Diagram.astro';
+import { SITE } from '../site';
+
+const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+
+const stats = [
+  { value: '110+', label: 'initiatives governed in an enterprise technology portfolio' },
+  { value: '90+', label: 'delivered to completion' },
+  { value: '4', label: 'acquired companies brought onto shared platforms' },
+];
+
+const principles = [
+  { title: 'Ship in versions.', body: 'MVPs and phased releases, so initiatives arrive early and improve, instead of arriving late and all at once.' },
+  { title: 'Sequence by risk.', body: 'Prove new things where failure is cheap, then move to the platforms that carry revenue.' },
+  { title: 'Prototype first.', body: 'I came to program management through UX/UI design, so stakeholders see something clickable early.' },
+  { title: 'Governance that speeds teams up.', body: 'Clear decision rights and release controls are what let teams move fast safely.' },
+];
+
+const hmpRoles = [
+  { title: 'Principal Technical Program Manager', official: 'Director, TPM', dates: '2026 –', scope: 'Enterprise portfolio and AI-first delivery across two companies.', current: true },
+  { title: 'Staff Technical Program Manager', official: 'Associate Director, TPM', dates: '2024 – 2026', scope: 'Co-led technology delivery and designed the delivery operating model.' },
+  { title: 'Senior IT Program Manager', dates: '2023 – 2024', scope: 'Vendor and platform implementations; MVP and phased-release planning.' },
+  { title: 'IT Program Manager', dates: '2021 – 2023', scope: 'Introduced Agile delivery to the company.' },
+];
+
+const earlier = [
+  { company: 'Snappuchino', title: 'Agile Project Manager (contract)', dates: '2020 – 2021' },
+  { company: 'Achieve3000', title: 'Scrum Master (contract)', dates: '2020' },
+  { company: 'MSE Corporation', title: 'Digital Project Manager', dates: '2016 – 2020' },
+];
+---
+<Base>
+  <section class="hero" aria-labelledby="hero-name">
+    <h1 id="hero-name">{SITE.name}</h1>
+    <p class="role">{SITE.role}</p>
+    <p class="pitch">I lead enterprise technology delivery, from plan to production: platform modernization, integrations, acquisitions and AI-first transformation.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href={SITE.resume} target="_blank" rel="noopener">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"></path></svg>
+        Download résumé
+      </a>
+      <a class="btn btn-secondary" href="#contact">Get in touch</a>
+    </div>
+    <p class="where">{SITE.location} · <a href={SITE.linkedin} rel="me noopener" target="_blank">LinkedIn ›</a></p>
+  </section>
+
+  <section class="night numbers" aria-labelledby="numbers-title">
+    <h2 id="numbers-title" class="display reveal">By the numbers.</h2>
+    <ul class="stat-grid">
+      {stats.map((s) => (
+        <li class="reveal">
+          <div class="stat-value">{s.value}</div>
+          <p class="stat-label">{s.label}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="work" class="work" aria-labelledby="work-title">
+    <div class="work-inner">
+      <h2 id="work-title" class="display h-section center">Selected work</h2>
+      <p class="lede center">Three programs, and the principle behind each one.</p>
+      <div class="tiles">
+        {work.map((w) => (
+          <a class="tile reveal" href={`/work/${w.id}`}>
+            <span class="eyebrow">{w.data.eyebrow}</span>
+            <span class="tile-title">{w.data.title}</span>
+            <Diagram kind={w.data.diagram} />
+            <span class="tile-summary">{w.data.summary}</span>
+            <span class="tile-link">Read the case study ›</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="principles center" aria-labelledby="how-title">
+    <h2 id="how-title" class="display h-section reveal">How I work</h2>
+    <div class="principle-grid" style="text-align: left">
+      {principles.map((p) => (
+        <div class="reveal">
+          <h3>{p.title}</h3>
+          <p>{p.body}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section id="experience" class="experience" aria-labelledby="experience-title">
+    <div class="experience-inner">
+      <h2 id="experience-title" class="display h-section center reveal">Ten years in technology delivery.</h2>
+      <div class="card reveal" style="margin-top: 56px">
+        <div class="card-head">
+          <h3>HMP Global</h3>
+          <span class="dates">2021 – present</span>
+        </div>
+        <p class="muted" style="margin: 6px 0 24px; font-size: 15px">Healthcare education, events and clinician engagement</p>
+        <ul class="roles">
+          {hmpRoles.map((r) => (
+            <li>
+              <span class="role-name">
+                <span style={r.current ? 'font-weight: 600' : undefined}>{r.title}</span>
+                {r.official && <span class="muted"> ({r.official})</span>}
+                <span class="scope">{r.scope}</span>
+              </span>
+              <span class="dates">{r.dates}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="earlier">
+        {earlier.map((e) => (
+          <div class="card reveal">
+            <span class="dates">{e.dates}</span>
+            <h3>{e.company}</h3>
+            <p>{e.title}</p>
+          </div>
+        ))}
+      </div>
+      <p class="center muted" style="margin: 32px 0 0; font-size: 15px; line-height: 1.6">Certified ScrumMaster · Digital Product Management, UVA Darden · B.A., Visual Communication Design (UX/UI)</p>
+      <p class="center" style="margin: 16px 0 0; font-size: 17px"><a href={SITE.resume} style="text-decoration: none">Download the full résumé ›</a></p>
+    </div>
+  </section>
+
+  <section id="about" class="about" aria-label="About">
+    <p class="reveal">My work sits where executive priorities meet engineering execution. <span class="muted">Enterprise portfolios, platform modernization, identity and integrations, and bringing acquired companies onto shared technology. I came to it through UX/UI design, so I care whether people can actually use what we ship.</span></p>
+  </section>
+
+  <section id="contact" class="night contact" aria-labelledby="contact-title">
+    <div class="contact-inner">
+      <h2 id="contact-title" class="display">Let's talk.</h2>
+      <p class="lede">Always glad to connect with people building ambitious technology teams.</p>
+      <form class="form" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value={SITE.web3formsKey} />
+        <input type="hidden" name="subject" value="New message from bobsultanov.com" />
+        <input type="hidden" name="from_name" value="bobsultanov.com" />
+        <input type="hidden" name="redirect" value="https://bobsultanov.com/thanks" />
+        <div class="hp" aria-hidden="true">
+          <label>Leave this empty <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" /></label>
+        </div>
+        <label class="field">Name<input type="text" name="name" autocomplete="name" required maxlength="120" /></label>
+        <label class="field">Email<input type="email" name="email" autocomplete="email" required maxlength="200" /></label>
+        <label class="field">Topic
+          <select name="topic">
+            <option>Full-time role</option>
+            <option>Consulting or advisory</option>
+            <option>Just connecting</option>
+          </select>
+        </label>
+        <label class="field">Message<textarea name="message" rows="5" required maxlength="5000"></textarea></label>
+        <button class="btn btn-primary" type="submit">Send message</button>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+      <div class="contact-links">
+        <a href={`mailto:${SITE.email}`}>{SITE.email} ›</a>
+        <a href={SITE.linkedin} rel="me noopener" target="_blank">LinkedIn ›</a>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var form = document.getElementById('contact-form');
+      var status = document.getElementById('form-status');
+      if (!form || !window.fetch) return;
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var button = form.querySelector('button[type="submit"]');
+        var data = Object.fromEntries(new FormData(form));
+        delete data.redirect;
+        button.disabled = true;
+        status.dataset.state = '';
+        status.textContent = 'Sending…';
+        fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(data),
+        })
+          .then(function (r) { return r.json(); })
+          .then(function (res) {
+            if (res && res.success) {
+              form.reset();
+              status.dataset.state = 'ok';
+              status.textContent = 'Thank you. Your message is on its way, and I will reply soon.';
+            } else {
+              throw new Error((res && res.message) || 'failed');
+            }
+          })
+          .catch(function () {
+            status.dataset.state = 'error';
+            status.textContent = 'Something went wrong. Please email hello@bobsultanov.com instead.';
+          })
+          .finally(function () { button.disabled = false; });
+      });
+    })();
+  </script>
+</Base>

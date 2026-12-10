@@ -1,0 +1,9 @@
+---
+import Rollback from './Rollback.astro';
+import Risk from './Risk.astro';
+import Intake from './Intake.astro';
+const { kind } = Astro.props as { kind: 'rollback' | 'risk' | 'intake' };
+---
+{kind === 'rollback' && <Rollback />}
+{kind === 'risk' && <Risk />}
+{kind === 'intake' && <Intake />}

@@ -1,0 +1,44 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Diagram from '../../components/diagrams/Diagram.astro';
+import { SITE } from '../../site';
+
+export async function getStaticPaths() {
+  const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+  return work.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, next: work[(i + 1) % work.length] },
+  }));
+}
+
+const { entry, next } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+<Base title={d.caseTitle} description={d.summary}>
+  <header class="case-hero">
+    <span class="eyebrow">{d.eyebrow}</span>
+    <h1 class="display">{d.caseTitle}</h1>
+    <p class="lede">{d.summary}</p>
+    <ul class="case-meta">
+      <li><strong>Role</strong> · {d.role}</li>
+      <li><strong>When</strong> · {d.period}</li>
+    </ul>
+  </header>
+
+  <figure class="case-figure">
+    <Diagram kind={d.diagram} />
+    <figcaption>{d.diagramCaption}</figcaption>
+  </figure>
+
+  <article class="prose">
+    <Content />
+  </article>
+
+  <nav class="case-next" aria-label="More case studies">
+    <span class="eyebrow">Next case study</span>
+    <a class="next-title" href={`/work/${next.id}`}>{next.data.caseTitle} ›</a>
+    <div><a class="back-link" href="/#work">All work</a> · <a class="back-link" href={SITE.resume}>Download résumé</a></div>
+  </nav>
+</Base>
