@@ -20,11 +20,11 @@ Requests arrived through many channels, decision rights were unclear, and an eng
 
 ## What I did
 
-- Designed the model: RACI decision rights, a single intake process with Jira-to-Hive automation, a six-stage development lifecycle, and release cadences matched to each business.
+- Designed the model: RACI decision rights, a single intake process with an automated bridge between business and engineering work-management systems, a six-stage development lifecycle, and release cadences matched to each business.
 - Built a layered quality process: developer self-testing, a second review by the intake manager, and final delivery validation before user acceptance testing. Coached the team on owning quality before handoff.
 - Moved engineering from weekly to daily production releases, partnering with DevOps on merge-conflict detection that made same-day deployment safe.
 - Run the executive technology reviews that turn the portfolio into prioritization, trade-off and risk decisions.
-- Extended the model in June 2026 when leadership consolidated the subsidiary's development team under it.
+- Extended the model in June 2026 when the subsidiary's development team was consolidated under it.
 
 ## The decision that mattered
 
