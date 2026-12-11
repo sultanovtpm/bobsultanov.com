@@ -21,17 +21,17 @@ const principles = [
 ];
 
 const hmpRoles = [
-  { title: 'Principal Technical Program Manager', official: 'Director, TPM', dates: '2026 –', scope: 'Enterprise portfolio and AI-first delivery across two companies.', current: true },
+  { title: 'Principal Technical Program Manager', official: 'Director, TPM', dates: '2026 –', scope: 'Enterprise portfolio, AI-first delivery and product lifecycle governance.', current: true },
   { title: 'Staff Technical Program Manager', official: 'Associate Director, TPM', dates: '2024 – 2026', scope: 'Co-led technology delivery and designed the delivery operating model.' },
   { title: 'Senior IT Program Manager', dates: '2023 – 2024', scope: 'Vendor and platform implementations; MVP and phased-release planning.' },
   { title: 'IT Program Manager', dates: '2021 – 2023', scope: 'Introduced Agile delivery to the company.' },
 ];
 
 const earlier = [
-  { company: 'Snappuchino', title: 'Agile Project Manager', dates: '2020 – 2021' },
-  { company: 'Achieve3000', title: 'Scrum Master', dates: '2020' },
-  { company: 'MSE Corporation', title: 'Digital Project Manager', dates: '2016 – 2020' },
-  { company: 'Quickie', title: 'Digital Project Manager', dates: '2016' },
+  { company: 'Snappuchino', title: 'Agile Project Manager', dates: '2020 – 2021', scope: 'Brought structured, repeatable delivery to web, software and internal IT work.' },
+  { company: 'Achieve3000', title: 'Scrum Master', dates: '2020', scope: 'Delivered a cloud architecture and integration project ahead of schedule.' },
+  { company: 'MSE Corporation', title: 'Digital Project Manager', dates: '2016 – 2020', scope: 'Led the company’s move from on-premises servers to the cloud, years ahead of remote work.' },
+  { company: 'Quickie', title: 'Digital Project Manager', dates: '2016', scope: 'Led the build of a web product-showcase platform for new launches, delivered on time and on budget.' },
 ];
 ---
 <Base>
@@ -110,8 +110,7 @@ const earlier = [
           <h3>HMP Global</h3>
           <span class="dates">2021 – present</span>
         </div>
-        <p class="muted" style="margin: 6px 0 24px; font-size: 15px">Healthcare education, events and clinician engagement</p>
-        <ul class="roles">
+        <ul class="roles" style="margin-top: 20px">
           {hmpRoles.map((r) => (
             <li>
               <span class="role-name">
@@ -130,6 +129,7 @@ const earlier = [
             <span class="dates">{e.dates}</span>
             <h3>{e.company}</h3>
             <p>{e.title}</p>
+            {e.scope && <p class="scope">{e.scope}</p>}
           </div>
         ))}
       </div>
