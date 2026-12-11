@@ -382,3 +382,6 @@ input, textarea, select, button { font: inherit; }
 @keyframes vt-in-back { from { transform: translateX(-28%); opacity: 0; } }
 @keyframes vt-out-back { to { transform: translateX(12%); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .sheet.open { animation: none; } .tabbar svg { transition: none; } }
+
+/* Milestones mark before the wordmark */
+.wordmark { display: inline-flex; align-items: center; gap: 10px; }
