@@ -198,3 +198,4 @@ input, textarea, select, button { font: inherit; }
 /* Live status dot: between true green and emerald, tuned for dark backgrounds */
 .live-dot { fill: #34c784; }
 .live-halo { fill: #34c784; opacity: 0.22; }
+.live-stroke { stroke: #34c784; }

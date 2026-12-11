@@ -9,7 +9,9 @@ const dots = [[45,158],[72,156],[99,153],[126,149],[153,143],[180,134],[207,121]
   <polyline points="24,28 30,20 36,28"></polyline>
   <path class="diagram-faint" d="M40 160 C 120 158, 200 130, 286 40" stroke-dasharray="4 6"></path>
   {dots.map(([cx, cy]) => <circle cx={cx} cy={cy} r="5" fill="currentColor"></circle>)}
-  <circle cx="286" cy="44" r="9"></circle>
+  <circle class="live-halo" cx="286" cy="44" r="13" stroke="none"></circle>
+  <circle class="live-stroke" cx="286" cy="44" r="9"></circle>
+  <circle class="live-dot" cx="286" cy="44" r="4.5" stroke="none"></circle>
   <g class="diagram-text" stroke="none">
     <text x="165" y="194" text-anchor="middle">rollout order</text>
     <text x="40" y="16">risk if it fails</text>
