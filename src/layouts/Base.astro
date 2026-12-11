@@ -39,15 +39,19 @@ const anchor = (id: string) => (isHome ? `#${id}` : `/#${id}`);
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline>document.documentElement.classList.add('js');</script>
-    <script type="application/ld+json" set:html={JSON.stringify({
+    {isHome && <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',
-      '@type': 'Person',
-      name: SITE.name,
-      jobTitle: SITE.role,
-      url: Astro.site?.toString(),
-      sameAs: [SITE.linkedin],
-      address: { '@type': 'PostalAddress', addressLocality: 'Philadelphia', addressRegion: 'PA', addressCountry: 'US' },
-    })} />
+      '@type': 'ProfilePage',
+      url: canonical,
+      mainEntity: {
+        '@type': 'Person',
+        name: SITE.name,
+        jobTitle: SITE.role,
+        url: canonical,
+        sameAs: [SITE.linkedin],
+        address: { '@type': 'PostalAddress', addressLocality: 'Philadelphia', addressRegion: 'PA', addressCountry: 'US' },
+      },
+    })} />}
     <Analytics />
   </head>
   <body>
