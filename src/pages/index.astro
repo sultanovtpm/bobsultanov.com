@@ -28,9 +28,9 @@ const hmpRoles = [
 ];
 
 const earlier = [
-  { company: 'Snappuchino', title: 'Agile Project Manager', dates: '2020 – 2021' },
-  { company: 'Achieve3000', title: 'Scrum Master', dates: '2020' },
-  { company: 'MSE Corporation', title: 'Digital Project Manager', dates: '2016 – 2020' },
+  { company: 'Snappuchino', title: 'Agile Project Manager', dates: '2020 – 2021', scope: 'Brought structured, repeatable delivery to web, software and internal IT work.' },
+  { company: 'Achieve3000', title: 'Scrum Master', dates: '2020', scope: 'Delivered a cloud architecture and integration project ahead of schedule.' },
+  { company: 'MSE Corporation', title: 'Digital Project Manager', dates: '2016 – 2020', scope: 'Led the company’s move from on-premises servers to the cloud, years ahead of remote work.' },
   { company: 'Quickie', title: 'Digital Project Manager', dates: '2016' },
 ];
 ---
@@ -130,6 +130,7 @@ const earlier = [
             <span class="dates">{e.dates}</span>
             <h3>{e.company}</h3>
             <p>{e.title}</p>
+            {e.scope && <p class="scope">{e.scope}</p>}
           </div>
         ))}
       </div>
