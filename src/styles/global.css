@@ -382,3 +382,17 @@ input, textarea, select, button { font: inherit; }
 @keyframes vt-in-back { from { transform: translateX(-28%); opacity: 0; } }
 @keyframes vt-out-back { to { transform: translateX(12%); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .sheet.open { animation: none; } .tabbar svg { transition: none; } }
+
+/* Dark nav bar with the milestones mark */
+.wordmark { display: inline-flex; align-items: center; gap: 10px; }
+.site-header, .site-header.site-header { background: rgba(20, 20, 22, 0.94); border-bottom-color: #26262a; }
+.site-header .wordmark, .site-header .wordmark:hover { color: var(--on-night); }
+.site-nav a { color: var(--on-night-muted); }
+.site-nav a:hover { color: var(--on-night); }
+.site-nav a.nav-cta { color: var(--link-on-night); }
+.site-header :focus-visible { outline-color: var(--link-on-night); }
+@media (max-width: 760px) {
+  .site-header { background: rgba(20, 20, 22, 0.97); }
+  .appbar-title { color: var(--on-night); }
+  .appbar-back { color: var(--link-on-night); }
+}
