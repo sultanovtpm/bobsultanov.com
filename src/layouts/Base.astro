@@ -2,6 +2,7 @@
 import '@fontsource-variable/inter';
 import '../styles/global.css';
 import { SITE } from '../site';
+import Analytics from '@vercel/analytics/astro';
 
 interface Props {
   title?: string;
@@ -47,6 +48,7 @@ const anchor = (id: string) => (isHome ? `#${id}` : `/#${id}`);
       sameAs: [SITE.linkedin],
       address: { '@type': 'PostalAddress', addressLocality: 'Philadelphia', addressRegion: 'PA', addressCountry: 'US' },
     })} />
+    <Analytics />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
