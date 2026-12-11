@@ -13,10 +13,12 @@ export async function getStaticPaths() {
 }
 
 const { entry, next } = Astro.props;
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
+const sections = headings.filter((h) => h.depth === 2);
+const short: Record<string, string> = { 'the-problem': 'Problem', 'the-decision-that-mattered': 'Key decision', 'what-id-do-again': 'Lessons' };
 const d = entry.data;
 ---
-<Base title={d.caseTitle} description={d.summary}>
+<Base title={d.caseTitle} description={d.summary} appTitle={d.eyebrow.replace(/^\d+\s*·\s*/, '')} tab="work">
   <header class="case-hero">
     <span class="eyebrow">{d.eyebrow}</span>
     <h1 class="display">{d.caseTitle}</h1>
@@ -31,6 +33,10 @@ const d = entry.data;
     <Diagram kind={d.diagram} />
     <figcaption>{d.diagramCaption}</figcaption>
   </figure>
+
+  <nav class="jumpbar" aria-label="Sections">
+    {sections.map((h) => <a href={`#${h.slug}`}>{short[h.slug] ?? h.text}</a>)}
+  </nav>
 
   <article class="prose">
     <Content />

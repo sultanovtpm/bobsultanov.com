@@ -1,0 +1,29 @@
+---
+import { SITE } from '../site';
+
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+---
+<form class="form contact-form" id={id} action="https://api.web3forms.com/submit" method="POST">
+  <input type="hidden" name="access_key" value={SITE.web3formsKey} />
+  <input type="hidden" name="subject" value="New message from bobsultanov.com" />
+  <input type="hidden" name="from_name" value="bobsultanov.com" />
+  <input type="hidden" name="redirect" value="https://www.bobsultanov.com/thanks" />
+  <div class="hp" aria-hidden="true">
+    <label>Leave this empty <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" /></label>
+  </div>
+  <label class="field">Name<input type="text" name="name" autocomplete="name" required maxlength="120" /></label>
+  <label class="field">Email<input type="email" name="email" autocomplete="email" required maxlength="200" /></label>
+  <label class="field">Topic
+    <select name="topic">
+      <option>Full-time role</option>
+      <option>Consulting or advisory</option>
+      <option>Just connecting</option>
+    </select>
+  </label>
+  <label class="field">Message<textarea name="message" rows="5" required maxlength="5000"></textarea></label>
+  <button class="btn btn-primary" type="submit">Send message</button>
+  <p class="form-status" role="status" aria-live="polite"></p>
+</form>

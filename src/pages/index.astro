@@ -3,13 +3,14 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Diagram from '../components/diagrams/Diagram.astro';
 import { SITE } from '../site';
+import ContactForm from '../components/ContactForm.astro';
 
 const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
 
 const stats = [
-  { value: '110+', label: 'initiatives governed in an enterprise technology portfolio' },
-  { value: '90+', label: 'delivered to completion' },
-  { value: '4', label: 'acquired companies brought onto shared platforms' },
+  { value: '110+', label: 'initiatives governed in an enterprise technology portfolio', short: 'initiatives' },
+  { value: '90+', label: 'delivered to completion', short: 'delivered' },
+  { value: '4', label: 'acquired companies brought onto shared platforms', short: 'acquisitions' },
 ];
 
 const principles = [
@@ -53,7 +54,7 @@ const earlier = [
       {stats.map((s) => (
         <li class="reveal">
           <div class="stat-value">{s.value}</div>
-          <p class="stat-label">{s.label}</p>
+          <p class="stat-label"><span class="label-long">{s.label}</span><span class="label-short" aria-hidden="true">{s.short}</span></p>
         </li>
       ))}
     </ul>
@@ -63,7 +64,7 @@ const earlier = [
     <div class="work-inner">
       <h2 id="work-title" class="display h-section center">Selected work</h2>
       <p class="lede center">Three programs, and the principle behind each one.</p>
-      <div class="tiles">
+      <div class="tiles" id="work-rail">
         {work.map((w) => (
           <a class="tile reveal" href={`/work/${w.id}`}>
             <span class="eyebrow">{w.data.eyebrow}</span>
@@ -74,6 +75,7 @@ const earlier = [
           </a>
         ))}
       </div>
+      <div class="rail-dots" aria-hidden="true">{work.map((_, i) => <i class={i === 0 ? 'on' : undefined}></i>)}</div>
     </div>
   </section>
 
@@ -157,27 +159,7 @@ const earlier = [
     <div class="contact-inner">
       <h2 id="contact-title" class="display">Let's talk.</h2>
       <p class="lede">Always glad to connect with people building ambitious technology teams.</p>
-      <form class="form" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
-        <input type="hidden" name="access_key" value={SITE.web3formsKey} />
-        <input type="hidden" name="subject" value="New message from bobsultanov.com" />
-        <input type="hidden" name="from_name" value="bobsultanov.com" />
-        <input type="hidden" name="redirect" value="https://www.bobsultanov.com/thanks" />
-        <div class="hp" aria-hidden="true">
-          <label>Leave this empty <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" /></label>
-        </div>
-        <label class="field">Name<input type="text" name="name" autocomplete="name" required maxlength="120" /></label>
-        <label class="field">Email<input type="email" name="email" autocomplete="email" required maxlength="200" /></label>
-        <label class="field">Topic
-          <select name="topic">
-            <option>Full-time role</option>
-            <option>Consulting or advisory</option>
-            <option>Just connecting</option>
-          </select>
-        </label>
-        <label class="field">Message<textarea name="message" rows="5" required maxlength="5000"></textarea></label>
-        <button class="btn btn-primary" type="submit">Send message</button>
-        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-      </form>
+      <ContactForm id="contact-form" />
       <div class="contact-links">
         <a href={`mailto:${SITE.email}`}>{SITE.email} ›</a>
         <a href={SITE.linkedin} rel="me noopener" target="_blank">LinkedIn ›</a>
@@ -185,40 +167,4 @@ const earlier = [
     </div>
   </section>
 
-  <script is:inline>
-    (function () {
-      var form = document.getElementById('contact-form');
-      var status = document.getElementById('form-status');
-      if (!form || !window.fetch) return;
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        var button = form.querySelector('button[type="submit"]');
-        var data = Object.fromEntries(new FormData(form));
-        delete data.redirect;
-        button.disabled = true;
-        status.dataset.state = '';
-        status.textContent = 'Sending…';
-        fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(data),
-        })
-          .then(function (r) { return r.json(); })
-          .then(function (res) {
-            if (res && res.success) {
-              form.reset();
-              status.dataset.state = 'ok';
-              status.textContent = 'Thank you. Your message is on its way, and I will reply soon.';
-            } else {
-              throw new Error((res && res.message) || 'failed');
-            }
-          })
-          .catch(function () {
-            status.dataset.state = 'error';
-            status.textContent = 'Something went wrong. Please email hello@bobsultanov.com instead.';
-          })
-          .finally(function () { button.disabled = false; });
-      });
-    })();
-  </script>
 </Base>
