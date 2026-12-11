@@ -78,6 +78,7 @@ input, textarea, select, button { font: inherit; }
 .hero .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 36px; }
 .hero .where { margin: 24px 0 0; font-size: 15px; color: var(--muted); }
 .hero .where a { text-decoration: none; font-weight: 600; }
+.hero .btn-linkedin, .hero .where .pin { display: none; }
 
 /* Night bands */
 .night { background: var(--night); color: var(--on-night); }
@@ -241,7 +242,17 @@ input, textarea, select, button { font: inherit; }
   .hero .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 24px; }
   .hero .btn { justify-content: center; min-height: 52px; padding: 0 12px; border-radius: 16px; font-size: 16px; font-weight: 600; }
   .hero .btn-secondary { background: #f0f0f3; border-color: transparent; }
-  .hero .where { font-size: 14px; }
+  .hero { display: flex; flex-direction: column; }
+  .hero .where { order: 0; display: flex; align-items: flex-start; gap: 6px; margin: 12px 0 0; font-size: 14px; line-height: 1.4; }
+  .hero h1, .hero .role { order: -1; }
+  .hero .pitch, .hero .actions { order: 1; }
+  .hero .where .pin { display: block; flex: none; margin-top: 1px; color: var(--muted); }
+  .hero .where-li { display: none; }
+  .hero .btn-linkedin { display: flex; grid-column: 1 / -1; align-items: center; justify-content: flex-start; gap: 10px; padding: 0 18px; background: transparent; border: 1px solid #d2d2d7; color: var(--ink, #1d1d1f); }
+  .hero .btn-linkedin .li-mark { color: #0a66c2; }
+  .hero .btn-linkedin .li-text { flex: 1; text-align: left; }
+  .hero .btn-linkedin .ext { color: var(--muted); }
+  .hero .btn-linkedin .label-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
   /* By the numbers: three compact tiles in one row */
   .numbers { padding: 32px 16px 36px; }
