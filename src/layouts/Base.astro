@@ -49,7 +49,11 @@ const anchor = (id: string) => (isHome ? `#${id}` : `/#${id}`);
         jobTitle: SITE.role,
         url: canonical,
         sameAs: [SITE.linkedin],
-        address: { '@type': 'PostalAddress', addressLocality: 'Philadelphia', addressRegion: 'PA', addressCountry: 'US' },
+        homeLocation: [
+          { '@type': 'Place', name: 'Greater Philadelphia', address: { '@type': 'PostalAddress', addressRegion: 'PA', addressCountry: 'US' } },
+          { '@type': 'Place', name: 'Central New Jersey', address: { '@type': 'PostalAddress', addressRegion: 'NJ', addressCountry: 'US' } },
+          { '@type': 'Place', name: 'New York', address: { '@type': 'PostalAddress', addressRegion: 'NY', addressCountry: 'US' } },
+        ],
       },
     })} />}
     <Analytics />
