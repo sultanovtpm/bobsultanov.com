@@ -16,15 +16,15 @@ Two companies, a parent and its subsidiary, shared one engineering and design ca
 
 ## The problem
 
-Requests arrived through many channels, decision rights were unclear, and an engineering team with no dedicated QA function relied on business reviewers to find defects.
+Requests arrived through many channels, decision rights were unclear, and a lean engineering team without a dedicated QA function relied on business reviewers to catch defects.
 
 ## What I did
 
 - Designed the model: RACI decision rights, a single intake process with an automated bridge between business and engineering work-management systems, a six-stage development lifecycle, and release cadences matched to each business.
 - Built a layered quality process: developer self-testing, a second review by the intake manager, and final delivery validation before user acceptance testing. Coached the team on owning quality before handoff.
-- Moved engineering from weekly to daily production releases, partnering with DevOps on merge-conflict detection that made same-day deployment safe.
+- Drove the move from weekly to daily production releases, partnering with DevOps on merge-conflict detection that made same-day deployment safe.
 - Run the executive technology reviews that turn the portfolio into prioritization, trade-off and risk decisions.
-- Extended the model in June 2026 when the subsidiary's development team was consolidated under it.
+- Extended the model when the subsidiary's development team was consolidated under it.
 
 ## The decision that mattered
 
@@ -32,7 +32,7 @@ One front door. A single intake made trade-offs visible to leadership, instead o
 
 ## Outcome
 
-110+ initiatives governed and 90+ delivered. Handed-over work rarely came back for rework.
+110+ initiatives governed and 90+ delivered. Handed-over work does not come back for rework.
 
 ## What I'd do again
 
