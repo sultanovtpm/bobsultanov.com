@@ -78,7 +78,8 @@ input, textarea, select, button { font: inherit; }
 .hero .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 36px; }
 .hero .where { margin: 24px 0 0; font-size: 15px; color: var(--muted); }
 .hero .where a { text-decoration: none; font-weight: 600; }
-.hero .btn-linkedin, .hero .where .pin { display: none; }
+.hero .where .pin { display: inline-block; vertical-align: -3px; margin-right: 6px; color: var(--link); }
+.hero .btn-linkedin, .hero .where-m { display: none; }
 
 /* Night bands */
 .night { background: var(--night); color: var(--on-night); }
@@ -243,12 +244,12 @@ input, textarea, select, button { font: inherit; }
   .hero .btn { justify-content: center; min-height: 52px; padding: 0 12px; border-radius: 16px; font-size: 16px; font-weight: 600; }
   .hero .btn-secondary { background: #f0f0f3; border-color: transparent; }
   .hero { display: flex; flex-direction: column; }
-  .hero .where { order: 0; display: flex; align-items: flex-start; gap: 6px; margin: 12px 0 0; font-size: 14px; line-height: 1.4; }
+  .hero .where { display: none; }
+  .hero .where-m { order: 2; display: flex; align-items: center; justify-content: center; gap: 6px; margin: 20px 0 0; font-size: 15px; font-weight: 500; color: var(--ink-2); }
+  .hero .where-m svg { flex: none; color: var(--link); }
   .hero h1, .hero .role { order: -1; }
   .hero h1, .hero .role, .hero .pitch { margin-left: 0; margin-right: 0; }
   .hero .pitch, .hero .actions { order: 1; }
-  .hero .where .pin { display: block; flex: none; margin-top: 1px; color: var(--muted); }
-  .hero .where-li { display: none; }
   .hero .btn-linkedin { display: flex; grid-column: 1 / -1; align-items: center; justify-content: flex-start; gap: 10px; padding: 0 18px; background: transparent; border: 1px solid #d2d2d7; color: var(--ink, #1d1d1f); }
   .hero .btn-linkedin .li-mark { color: #0a66c2; }
   .hero .btn-linkedin .li-text { flex: 1; text-align: left; }

@@ -189,6 +189,16 @@ const anchor = (id: string) => (isHome ? `#${id}` : `/#${id}`);
       (function () {
         var mobile = window.matchMedia('(max-width: 760px)');
 
+        // Résumé opens in the same tab on phones, so Back returns to the site.
+        var resumeLinks = document.querySelectorAll('a[href="/resume"][target="_blank"]');
+        var syncResume = function () {
+          resumeLinks.forEach(function (a) {
+            if (mobile.matches) a.removeAttribute('target'); else a.setAttribute('target', '_blank');
+          });
+        };
+        syncResume();
+        mobile.addEventListener('change', syncResume);
+
         // Contact tab opens a bottom sheet instead of scrolling to the footer form.
         var sheet = document.getElementById('contact-sheet');
         if (sheet && typeof sheet.showModal === 'function') {
