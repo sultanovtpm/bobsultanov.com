@@ -216,6 +216,8 @@ const anchor = (id: string) => (isHome ? `#${id}` : `/#${id}`);
           document.querySelectorAll('[data-open-sheet]').forEach(function (a) { a.addEventListener('click', openSheet); });
           sheet.querySelector('.sheet-close').addEventListener('click', closeSheet);
           sheet.addEventListener('click', function (e) { if (e.target === sheet) closeSheet(); });
+          // A link to /#contact on a phone opens the sheet, since the section is hidden there.
+          if (mobile.matches && location.hash === '#contact') { sheet.showModal(); sheet.classList.add('open'); }
           sheet.addEventListener('close', function () { sheet.classList.remove('open'); sheet.style.transform = ''; });
           // Swipe down on the grab handle area to dismiss.
           var startY = null;
@@ -247,7 +249,7 @@ const anchor = (id: string) => (isHome ? `#${id}` : `/#${id}`);
         if (sections.length && 'IntersectionObserver' in window) {
           var spy = new IntersectionObserver(function () {
             var current = 'home';
-            sections.forEach(function (s) { if (s.getBoundingClientRect().top < window.innerHeight * 0.45) current = s.id; });
+            sections.forEach(function (s) { if (s.offsetParent && s.getBoundingClientRect().top < window.innerHeight * 0.45) current = s.id; });
             setTab(current);
           }, { threshold: [0, 0.25, 0.5, 0.75, 1] });
           sections.forEach(function (s) { spy.observe(s); });
